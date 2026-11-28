@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1-Bit Full Adder Calculator</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1>1-Bit Full Adder Calculator</h1>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="workspace-grid">
+            <section class="card" aria-labelledby="calculator-heading">
+                <h2 id="calculator-heading">Calculator</h2>
+
+                <div class="input-group">
+                    <div class="field">
+                        <label for="input-a">Input A</label>
+                        <select id="input-a" name="a">
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="input-b">Input B</label>
+                        <select id="input-b" name="b">
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="input-cin">Carry In (Cin)</label>
+                        <select id="input-cin" name="cin">
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="button-row">
+                    <button type="button" id="calculate-btn" class="btn btn-primary">
+                        Calculate
+                    </button>
+                    <button type="button" id="reset-btn" class="btn btn-secondary">
+                        Reset
+                    </button>
+                </div>
+
+                <div class="output-grid" aria-live="polite">
+                    <div class="output-box">
+                        <span class="output-label">Sum</span>
+                        <span id="output-sum" class="output-value">0</span>
+                    </div>
+                    <div class="output-box">
+                        <span class="output-label">Carry</span>
+                        <span id="output-carry" class="output-value">0</span>
+                    </div>
+                </div>
+
+                <div class="explanation-box" aria-live="polite">
+                    <h3>Calculation Steps</h3>
+
+                    <div class="calc-block">
+                        <p class="calc-title"><strong>Sum calculation</strong></p>
+                        <p class="calc-line">Sum = A XOR B XOR Cin</p>
+                        <p id="sum-explained" class="calc-line">Sum = 0 XOR 0 XOR 0</p>
+                        <p id="sum-result" class="calc-line calc-result">Sum = 0</p>
+                    </div>
+
+                    <div class="calc-block">
+                        <p class="calc-title"><strong>Carry calculation</strong></p>
+                        <p class="calc-line">Carry = (A AND B) OR (B AND Cin) OR (A AND Cin)</p>
+                        <p id="carry-explained" class="calc-line">Carry = (0 AND 0) OR (0 AND 0) OR (0 AND 0)</p>
+                        <p id="carry-result" class="calc-line calc-result">Carry = 0</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card" aria-labelledby="diagram-heading">
+                <h2 id="diagram-heading">Full Adder Circuit Diagram</h2>
+                <div class="diagram-wrapper">
+                    <svg viewBox="0 0 640 290" role="img" aria-labelledby="svg-title svg-desc" class="circuit-svg">
+                        <title id="svg-title">1-Bit Full Adder Logic Gate Diagram</title>
+                        <desc id="svg-desc">
+                            Inputs A and B feed XOR1 and AND1. XOR1 output and Cin feed XOR2 and AND2.
+                            XOR2 produces Sum. AND1 and AND2 outputs feed OR1 to produce Carry.
+                        </desc>
+
+                        <text x="20" y="60" class="svg-label">A</text>
+                        <text x="20" y="110" class="svg-label">B</text>
+                        <text x="12" y="180" class="svg-label">Cin</text>
+
+                        <line x1="42" y1="55" x2="178" y2="55" class="svg-wire" />
+                        <line x1="178" y1="55" x2="178" y2="68" class="svg-wire" />
+                        <line x1="178" y1="68" x2="195" y2="68" class="svg-wire" />
+                        <circle cx="90" cy="55" r="3.5" class="svg-node" />
+                        <polyline points="90,55 90,233 190,233" class="svg-wire" />
+
+                        <line x1="42" y1="105" x2="178" y2="105" class="svg-wire" />
+                        <line x1="178" y1="105" x2="178" y2="92" class="svg-wire" />
+                        <line x1="178" y1="92" x2="195" y2="92" class="svg-wire" />
+                        <circle cx="118" cy="105" r="3.5" class="svg-node" />
+                        <polyline points="118,105 118,257 190,257" class="svg-wire" />
+
+                        <polyline points="42,175 315,175 315,112 365,112" class="svg-wire" />
+                        <circle cx="315" cy="175" r="3.5" class="svg-node" />
+                        <polyline points="315,175 315,187 360,187" class="svg-wire" />
+
+                        <path d="M 186,55 Q 198,80 186,105" class="svg-gate-outline" />
+                        <path d="M 194,55 Q 206,80 194,105 L 222,105 Q 246,105 256,80 Q 246,55 222,55 Z" class="svg-gate" />
+                        <text x="223" y="84" class="svg-gate-text">XOR1</text>
+
+                        <polyline points="256,80 340,80 340,88 365,88" class="svg-wire" />
+                        <circle cx="285" cy="80" r="3.5" class="svg-node" />
+                        <polyline points="285,80 285,163 360,163" class="svg-wire" />
+
+                        <path d="M 356,75 Q 368,100 356,125" class="svg-gate-outline" />
+                        <path d="M 364,75 Q 376,100 364,125 L 392,125 Q 416,125 426,100 Q 416,75 392,75 Z" class="svg-gate" />
+                        <text x="393" y="104" class="svg-gate-text">XOR2</text>
+
+                        <line x1="426" y1="100" x2="570" y2="100" class="svg-wire" />
+                        <text x="580" y="105" class="svg-label svg-output-label">Sum</text>
+
+                        <path d="M 190,220 L 222,220 A 28,25 0 0 1 222,270 L 190,270 Z" class="svg-gate" />
+                        <text x="218" y="249" class="svg-gate-text">AND1</text>
+
+                        <path d="M 360,150 L 392,150 A 28,25 0 0 1 392,200 L 360,200 Z" class="svg-gate" />
+                        <text x="388" y="179" class="svg-gate-text">AND2</text>
+
+                        <polyline points="420,175 450,175 450,198 486,198" class="svg-wire" />
+                        <polyline points="250,245 450,245 450,222 486,222" class="svg-wire" />
+
+                        <path d="M 480,185 Q 492,210 480,235 L 508,235 Q 532,235 542,210 Q 532,185 508,185 Z" class="svg-gate" />
+                        <text x="512" y="214" class="svg-gate-text">OR1</text>
+
+                        <line x1="542" y1="210" x2="570" y2="210" class="svg-wire" />
+                        <text x="580" y="215" class="svg-label svg-output-label">Carry</text>
+                    </svg>
+                </div>
+            </section>
+        </div>
+
+        <section class="card truth-table-section" aria-labelledby="truth-table-heading">
+            <h2 id="truth-table-heading">Full Adder Truth Table</h2>
+            <div class="table-scroll">
+                <table class="truth-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">A</th>
+                            <th scope="col">B</th>
+                            <th scope="col">Cin</th>
+                            <th scope="col">Sum</th>
+                            <th scope="col">Carry</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+                        <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+                        <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+                        <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+                        <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+                        <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+                        <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="./app.js"></script>
+</body>
+</html>
